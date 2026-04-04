@@ -99,6 +99,10 @@ app.delete('/admin/agendamento/:id', verificarToken, (req, res) => {
   });
 });
 
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/public/index.html');
+});
+
 app.get('/admin/exportar', verificarToken, async (req, res) => {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet('Agendamentos');
