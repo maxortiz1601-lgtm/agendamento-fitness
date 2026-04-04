@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Admin</h2>
+<input id="email" placeholder="Email"><br>
+<input id="senha" type="password" placeholder="Senha"><br>
+<button onclick="login()">Entrar</button>
+
+<table border="1" id="t"></table>
+<button onclick="exportar()">Excel</button>
+
+<script>
+let token='';
+
+async function login(){
+let res=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,senha:senha.value})});
+let data=await res.json();
+token=data.token;
+load();
+}
+
+async function load(){
+let res=await fetch('/admin/agendamentos',{headers:{authorization:token}});
+let data=await res.json();
+let t=document.getElementById('t'); t.innerHTML='';
+data.forEach(r=>{
+t.innerHTML+=`<tr><td>${r.nome}</td><td>${r.email}</td><td>${r.data}</td><td>${r.turma}</td><td>${r.horario}</td><td><button onclick="del(${r.id})">X</button></td></tr>`;
+});
+}
+
+async function del(id){
+await fetch('/admin/agendamento/'+id,{method:'DELETE',headers:{authorization:token}});
+load();
+}
+
+function exportar(){
+window.open('/admin/exportar');
+}
+</script>
+</body>
+</html>

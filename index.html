@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; background:#f4fff7; display:flex; justify-content:center; align-items:center; height:100vh; }
+.card { background:white; padding:20px; border-radius:10px; width:90%; max-width:350px; }
+h2 { color:green }
+input,select,button{width:100%;margin-top:10px;padding:10px}
+button{background:green;color:white;border:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Agendamento</h2>
+<input id="nome" placeholder="Nome">
+<input id="email" placeholder="Email">
+<select id="data" onchange="load()">
+<option value="2026-04-14">14/04</option>
+<option value="2026-04-15">15/04</option>
+</select>
+<select id="turma"></select>
+<button onclick="agendar()">Agendar</button>
+</div>
+<script>
+const turmas={
+'2026-04-14':[{turma:'Turma 1',horario:'11:00 às 11:20'},{turma:'Turma 2',horario:'11:40 às 12:00'}],
+'2026-04-15':[{turma:'Turma 1',horario:'15:00 às 15:20'},{turma:'Turma 2',horario:'15:40 às 16:00'}]
+};
+function load(){
+let d=document.getElementById('data').value;
+let s=document.getElementById('turma'); s.innerHTML='';
+turmas[d].forEach(t=>{let o=document.createElement('option');o.value=t.turma;o.text=t.turma+' - '+t.horario;s.add(o);});
+}
+async function agendar(){
+let res=await fetch('/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:nome.value,email:email.value,data:data.value,turma:turma.value})});
+alert(await res.text());
+}
+load();
+</script>
+</body>
+</html>
